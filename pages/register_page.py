@@ -1,7 +1,6 @@
 from playwright.sync_api import Page
 from models import User
-
-URL = "https://parabank.parasoft.com/parabank/index.htm"
+from config import BASE_URL
 
 
 class RegisterPage:
@@ -22,7 +21,7 @@ class RegisterPage:
         self.register_button = page.get_by_role("button", name="Register")
 
     def open(self) -> None:
-        self.page.goto(URL)
+        self.page.goto(BASE_URL)
         self.register_link.click()
 
     def register_user(self, user: User) -> None:
